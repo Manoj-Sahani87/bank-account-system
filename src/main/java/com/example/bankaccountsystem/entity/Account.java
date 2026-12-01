@@ -57,6 +57,9 @@ public abstract class Account {
         this.customer = customer;
     }
 
+    // Each account type decides the lowest balance it may reach
+    public abstract BigDecimal getMinimumBalance();
+
     public Long getId() {
         return id;
     }

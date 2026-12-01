@@ -22,6 +22,12 @@ public class CurrentAccount extends Account {
         this.overdraftLimit = overdraftLimit;
     }
 
+    // A current account may go below zero, but only down to the overdraft limit
+    @Override
+    public BigDecimal getMinimumBalance() {
+        return overdraftLimit == null ? BigDecimal.ZERO : overdraftLimit.negate();
+    }
+
     public BigDecimal getOverdraftLimit() {
         return overdraftLimit;
     }

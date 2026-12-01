@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
-    List<Transaction> findByAccountIdOrderByCreatedAtDesc(Long accountId);
+    List<Transaction> findByAccountIdOrderByCreatedAtDescIdDesc(Long accountId);
 }
